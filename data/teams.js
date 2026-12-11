@@ -1,5 +1,5 @@
 /**
-- Premier League clubs dataset (2026-27 season) with calibrated tactical ratings,
+- Premier League clubs dataset (2026-27 season, Matchweek 14) with calibrated tactical ratings,
 - baseline expected goals (xG / xGA per 90), recent 5-match form,
 - and club visual identity.
  */
@@ -16,7 +16,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 88,
     xgFor: 2.08,
     xgAgainst: 0.86,
-    form: ['W', 'W', 'D', 'W', 'W'],
+    form: ['W', 'W', 'D', 'D', 'D'],
   },
   {
     id: 'aston-villa',
@@ -30,7 +30,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 79,
     xgFor: 1.72,
     xgAgainst: 1.24,
-    form: ['W', 'D', 'W', 'L', 'W'],
+    form: ['D', 'D', 'D', 'D', 'W'],
   },
   {
     id: 'bournemouth',
@@ -44,7 +44,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 76,
     xgFor: 1.54,
     xgAgainst: 1.38,
-    form: ['W', 'L', 'D', 'W', 'D'],
+    form: ['W', 'W', 'W', 'D', 'L'],
   },
   {
     id: 'brentford',
@@ -58,7 +58,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 74,
     xgFor: 1.48,
     xgAgainst: 1.44,
-    form: ['L', 'W', 'D', 'W', 'L'],
+    form: ['L', 'W', 'W', 'D', 'D'],
   },
   {
     id: 'brighton',
@@ -72,7 +72,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 77,
     xgFor: 1.66,
     xgAgainst: 1.32,
-    form: ['D', 'W', 'W', 'L', 'D'],
+    form: ['W', 'L', 'L', 'D', 'D'],
   },
   {
     id: 'chelsea',
@@ -86,7 +86,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 80,
     xgFor: 1.92,
     xgAgainst: 1.18,
-    form: ['W', 'W', 'D', 'L', 'W'],
+    form: ['L', 'L', 'W', 'W', 'W'],
   },
   {
     id: 'coventry',
@@ -100,7 +100,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 71,
     xgFor: 1.18,
     xgAgainst: 1.62,
-    form: ['L', 'D', 'W', 'L', 'D'],
+    form: ['L', 'W', 'L', 'W', 'L'],
   },
   {
     id: 'crystal-palace',
@@ -114,7 +114,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 77,
     xgFor: 1.36,
     xgAgainst: 1.31,
-    form: ['D', 'L', 'W', 'D', 'W'],
+    form: ['L', 'L', 'L', 'L', 'D'],
   },
   {
     id: 'everton',
@@ -128,7 +128,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 77,
     xgFor: 1.18,
     xgAgainst: 1.29,
-    form: ['D', 'D', 'L', 'W', 'L'],
+    form: ['W', 'L', 'D', 'D', 'D'],
   },
   {
     id: 'fulham',
@@ -142,7 +142,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 77,
     xgFor: 1.49,
     xgAgainst: 1.27,
-    form: ['W', 'D', 'W', 'L', 'D'],
+    form: ['D', 'D', 'D', 'L', 'D'],
   },
   {
     id: 'hull',
@@ -156,7 +156,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 70,
     xgFor: 1.10,
     xgAgainst: 1.68,
-    form: ['L', 'L', 'D', 'W', 'L'],
+    form: ['L', 'D', 'W', 'W', 'W'],
   },
   {
     id: 'ipswich',
@@ -170,7 +170,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 71,
     xgFor: 1.16,
     xgAgainst: 1.60,
-    form: ['L', 'D', 'L', 'W', 'L'],
+    form: ['L', 'L', 'D', 'L', 'L'],
   },
   {
     id: 'leeds',
@@ -184,7 +184,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 73,
     xgFor: 1.42,
     xgAgainst: 1.48,
-    form: ['W', 'L', 'D', 'W', 'L'],
+    form: ['W', 'W', 'W', 'L', 'W'],
   },
   {
     id: 'liverpool',
@@ -198,7 +198,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 86,
     xgFor: 2.22,
     xgAgainst: 0.94,
-    form: ['W', 'W', 'W', 'D', 'W'],
+    form: ['W', 'W', 'W', 'D', 'L'],
   },
   {
     id: 'man-city',
@@ -212,7 +212,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 84,
     xgFor: 2.15,
     xgAgainst: 1.05,
-    form: ['W', 'D', 'W', 'W', 'L'],
+    form: ['L', 'D', 'W', 'W', 'D'],
   },
   {
     id: 'man-utd',
@@ -226,7 +226,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 78,
     xgFor: 1.56,
     xgAgainst: 1.33,
-    form: ['L', 'W', 'D', 'L', 'W'],
+    form: ['D', 'L', 'L', 'L', 'W'],
   },
   {
     id: 'newcastle',
@@ -240,7 +240,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 81,
     xgFor: 1.78,
     xgAgainst: 1.21,
-    form: ['W', 'W', 'L', 'D', 'W'],
+    form: ['D', 'D', 'W', 'W', 'L'],
   },
   {
     id: 'nottm-forest',
@@ -254,7 +254,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 82,
     xgFor: 1.52,
     xgAgainst: 1.12,
-    form: ['W', 'W', 'D', 'W', 'L'],
+    form: ['W', 'L', 'D', 'D', 'D'],
   },
   {
     id: 'sunderland',
@@ -268,7 +268,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 74,
     xgFor: 1.31,
     xgAgainst: 1.45,
-    form: ['D', 'W', 'L', 'D', 'W'],
+    form: ['W', 'D', 'L', 'L', 'W'],
   },
   {
     id: 'tottenham',
@@ -282,7 +282,7 @@ export const PREMIER_LEAGUE_TEAMS = [
     defense: 76,
     xgFor: 1.89,
     xgAgainst: 1.46,
-    form: ['W', 'L', 'W', 'L', 'D'],
+    form: ['L', 'W', 'W', 'W', 'D'],
   },
 ];
 
