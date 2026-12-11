@@ -24,6 +24,9 @@ const state = {
 };
 
 const els = {
+  themeToggleBtn: document.getElementById('theme-toggle-btn'),
+  themeIcon: document.getElementById('theme-icon'),
+  themeLabel: document.getElementById('theme-label'),
   featuredFixtures: document.getElementById('featured-fixtures'),
   randomMatchBtn: document.getElementById('random-match-btn'),
   homeSelect: document.getElementById('home-select'),
@@ -70,6 +73,21 @@ const els = {
   notableMatches: document.getElementById('notable-matches'),
   sampleRuns: document.getElementById('sample-runs'),
 };
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('pl1000-theme', theme);
+  if (els.themeIcon && els.themeLabel) {
+    const isDark = theme === 'dark';
+    els.themeIcon.textContent = isDark ? '☀️' : '🌙';
+    els.themeLabel.textContent = isDark ? 'Light' : 'Dark';
+  }
+}
+
+function initTheme() {
+  const saved = localStorage.getItem('pl1000-theme') || 'dark';
+  applyTheme(saved);
+}
 
 function getTeam(id) {
   return PREMIER_LEAGUE_TEAMS.find((t) => t.id === id) || PREMIER_LEAGUE_TEAMS[0];
@@ -118,7 +136,7 @@ function renderTeamPanel(team, side) {
   const ratingsEl = isHome ? els.homeRatings : els.awayRatings;
 
   panel.style.setProperty('--team-color', team.primaryColor);
-  crestEl.innerHTML = createClubCrestSVG(team, 48);
+  crestEl.innerHTML = createClubCrestSVG(team, 44);
   stadiumEl.textContent = isHome ? team.stadium : `Away (${team.shortName})`;
 
   formEl.innerHTML = team.form
@@ -206,12 +224,10 @@ function renderResults(result, homeTeam, awayTeam) {
   els.cntDraw.textContent = `${counts.draws.toLocaleString()} of 1,000 simulations`;
   els.cntAwayWin.textContent = `${counts.awayWins.toLocaleString()} of 1,000 simulations`;
 
-  // Matrix & Charts
   renderScoreMatrix(els.scoreMatrixContainer, scoreMatrix, homeTeam, awayTeam);
   renderGoalDistributionChart(els.goalDistChart, goalHistograms, homeTeam, awayTeam);
   renderConvergenceChart(els.convergenceChart, convergence, homeTeam, awayTeam);
 
-  // Top 6 scorelines
   els.topScorelines.innerHTML = topScorelines.slice(0, 6).map((item, idx) => {
     const tag =
       item.outcome === 'home'
@@ -233,7 +249,6 @@ function renderResults(result, homeTeam, awayTeam) {
     `;
   }).join('');
 
-  // Markets
   const marketItems = [
     { label: 'Over 2.5 Goals', value: `${p.over25.toFixed(1)}%`, pct: p.over25 },
     { label: 'Both Teams to Score (BTTS)', value: `${p.btts.toFixed(1)}%`, pct: p.btts },
@@ -259,7 +274,6 @@ function renderResults(result, homeTeam, awayTeam) {
     )
     .join('');
 
-  // Notable matches
   const formatNotable = (title, match) => {
     if (!match) {
       return `
@@ -285,7 +299,6 @@ function renderResults(result, homeTeam, awayTeam) {
     formatNotable(`Biggest ${awayTeam.shortName} Win`, notableMatches.biggestAwayWin),
   ].join('');
 
-  // Sample 12 simulation timelines
   els.sampleRuns.innerHTML = notableMatches.sampleRuns
     .map((run) => {
       const outcomeLabel =
@@ -334,6 +347,12 @@ function animateSimCounter(target = DEFAULT_SIMULATIONS) {
   state.animationFrame = requestAnimationFrame(step);
 }
 
+function triggerButtonAnimation() {
+  els.runSimBtn.classList.remove('is-running');
+  void els.runSimBtn.offsetWidth;
+  els.runSimBtn.classList.add('is-running');
+}
+
 function executeSimulation(animate = true) {
   const homeTeam = getTeam(state.homeId);
   const awayTeam = getTeam(state.awayId);
@@ -349,10 +368,20 @@ function executeSimulation(animate = true) {
 
   renderResults(result, homeTeam, awayTeam);
   els.statusText.textContent = `1,000 simulations completed in ${elapsedMs}ms`;
-  if (animate) animateSimCounter(DEFAULT_SIMULATIONS);
+  if (animate) {
+    triggerButtonAnimation();
+    animateSimCounter(DEFAULT_SIMULATIONS);
+  }
 }
 
 function wireEvents() {
+  if (els.themeToggleBtn) {
+    els.themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  }
+
   els.homeSelect.addEventListener('change', (e) => {
     if (e.target.value === state.awayId) {
       state.awayId = state.homeId;
@@ -445,6 +474,7 @@ function wireEvents() {
 }
 
 // Initialize app
+initTheme();
 populateTeamSelects();
 wireEvents();
 executeSimulation(true);

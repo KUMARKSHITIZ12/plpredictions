@@ -1,46 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PL1000 — Premier League 1,000-Simulation Match Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">PL1K</div>
+        <div class="brand-badge" aria-hidden="true">
+          <span>PL</span>
+          <small>1K</small>
+        </div>
         <div>
           <h1>Premier League Match Predictor</h1>
           <p>Poisson &amp; xG-calibrated Monte Carlo engine &bull; 1,000 match simulations per run</p>
         </div>
       </div>
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span id="status-text" class="tabular">1,000 simulations ready</span>
+
+      <div class="topbar-actions">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="status-text" class="tabular">1,000 simulations ready</span>
+        </div>
+        <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+          <span id="theme-label">Light</span>
+        </button>
       </div>
     </header>
 
     <section class="fixtures-strip" aria-label="Quick Premier League fixtures">
       <span class="strip-label">Quick Fixtures</span>
-      <div id="featured-fixtures" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
-      <button id="random-match-btn" class="fixture-chip" type="button">Random Matchup</button>
+      <div id="featured-fixtures" class="featured-fixtures-list"></div>
+      <button id="random-match-btn" class="fixture-chip fixture-chip-accent" type="button">🎲 Random Matchup</button>
     </section>
 
     <!-- Matchup Selector -->
     <section class="card matchup-stage" aria-label="Team selection and simulation controls">
       <div id="home-panel" class="team-panel">
         <div class="team-role">
-          <span>Home Side</span>
-          <span id="home-stadium">Emirates Stadium</span>
+          <span class="role-tag role-home">Home Side</span>
+          <span id="home-stadium" class="stadium-name">Emirates Stadium</span>
         </div>
         <div class="team-select-row">
-          <div id="home-crest"></div>
+          <div id="home-crest" class="crest-frame"></div>
           <select id="home-select" class="team-select" aria-label="Select Home Team"></select>
         </div>
         <div class="team-meta">
-          <span>Last 5</span>
+          <span>Recent Form</span>
           <div id="home-form" class="form-pills"></div>
         </div>
         <div id="home-ratings" class="ratings-mini tabular"></div>
@@ -49,32 +62,36 @@
       <div class="center-controls">
         <span class="vs-badge">VS</span>
         <div class="xg-preview tabular">
-          <span>Model xG:</span>
-          <strong id="xg-home-val" class="text-home">0.00</strong>
-          <span>&ndash;</span>
-          <strong id="xg-away-val" class="text-away">0.00</strong>
+          <span class="xg-label">Model xG</span>
+          <div class="xg-values">
+            <strong id="xg-home-val" class="text-home">0.00</strong>
+            <span class="xg-sep">&ndash;</span>
+            <strong id="xg-away-val" class="text-away">0.00</strong>
+          </div>
         </div>
         <button id="run-sim-btn" class="btn-primary" type="button">
-          <span>Run 1,000 Simulations</span>
+          <span class="btn-shine" aria-hidden="true"></span>
+          <span class="btn-icon" aria-hidden="true">⚡</span>
+          <span class="btn-text">Run 1,000 Simulations</span>
         </button>
         <div class="btn-secondary-row">
-          <button id="swap-teams-btn" class="btn-ghost" type="button">Swap H / A</button>
-          <button id="toggle-tactics-btn" class="btn-ghost" type="button">Tactical Tweaks</button>
+          <button id="swap-teams-btn" class="btn-ghost" type="button">⇄ Swap H / A</button>
+          <button id="toggle-tactics-btn" class="btn-ghost" type="button">⚙ Tactical Tweaks</button>
         </div>
         <div id="sim-counter" class="sim-counter-pill tabular"></div>
       </div>
 
       <div id="away-panel" class="team-panel">
         <div class="team-role">
-          <span>Away Side</span>
-          <span id="away-stadium">Travelling</span>
+          <span class="role-tag role-away">Away Side</span>
+          <span id="away-stadium" class="stadium-name">Travelling</span>
         </div>
         <div class="team-select-row">
-          <div id="away-crest"></div>
+          <div id="away-crest" class="crest-frame"></div>
           <select id="away-select" class="team-select" aria-label="Select Away Team"></select>
         </div>
         <div class="team-meta">
-          <span>Last 5</span>
+          <span>Recent Form</span>
           <div id="away-form" class="form-pills"></div>
         </div>
         <div id="away-ratings" class="ratings-mini tabular"></div>
@@ -86,9 +103,9 @@
       <div id="tactics-header" class="drawer-header">
         <div class="drawer-title">
           <span>Scenario &amp; Tactical Modifiers</span>
-          <span id="tactics-summary" style="font-size:0.78rem; color:var(--text-muted); font-weight:500;">Default Premier League calibration</span>
+          <span id="tactics-summary" class="tactics-summary">Default Premier League calibration</span>
         </div>
-        <button id="reset-tactics-btn" class="btn-ghost" style="flex:0 0 auto; padding:5px 12px;" type="button">Reset Defaults</button>
+        <button id="reset-tactics-btn" class="btn-ghost btn-reset" type="button">Reset Defaults</button>
       </div>
       <div id="tactics-body" class="drawer-body hidden">
         <div class="slider-control">
@@ -134,17 +151,17 @@
         <div id="bar-away" class="prob-seg seg-away" style="width:33%"></div>
       </div>
       <div class="outcome-cards tabular">
-        <div class="outcome-stat">
+        <div class="outcome-stat outcome-stat-home">
           <div id="label-home-win" class="label">Home Win</div>
           <div id="pct-home-win" class="pct text-home">0.0%</div>
           <div id="cnt-home-win" class="sub">0 of 1,000 simulations</div>
         </div>
-        <div class="outcome-stat">
+        <div class="outcome-stat outcome-stat-draw">
           <div class="label">Draw</div>
           <div id="pct-draw" class="pct text-draw">0.0%</div>
           <div id="cnt-draw" class="sub">0 of 1,000 simulations</div>
         </div>
-        <div class="outcome-stat">
+        <div class="outcome-stat outcome-stat-away">
           <div id="label-away-win" class="label">Away Win</div>
           <div id="pct-away-win" class="pct text-away">0.0%</div>
           <div id="cnt-away-win" class="sub">0 of 1,000 simulations</div>
